@@ -1,17 +1,25 @@
-#!/usr/bin/env python3
-"""One-sentence entry for make.fun Bus bounty."""
+"""Straight Past His, Saluting — write the one sentence verbatim."""
 
-import os
+from pathlib import Path
 
-ENTRY = "Yesterday the route inspector wrote my driver up for stopping at unlisted stops, so today I followed the rules perfectly and sailed straight past his, saluting."
+# The single sentence for this entry, kept verbatim.
+salute_line = (
+    "Yesterday the route inspector wrote my driver up for stopping at "
+    "unlisted stops, so today I followed the rules perfectly and sailed "
+    "straight past his, saluting."
+)
 
 
-def main():
-    output_path = "/output/entry.txt"
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
-    print("Entry written to /output/entry.txt")
+def deliver_line() -> None:
+    """Write the sentence to the output file, creating folders first."""
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(salute_line, encoding="utf-8")
+
+
+def main() -> None:
+    """Run the entry writer."""
+    deliver_line()
 
 
 if __name__ == "__main__":
